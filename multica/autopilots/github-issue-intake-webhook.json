@@ -1,0 +1,13 @@
+[
+  {
+    "event": "issues",
+    "actions": ["opened", "reopened"],
+    "conditions": [
+      {
+        "path": "sender.type",
+        "op": "not_equals",
+        "value": "Bot"
+      }
+    ]
+  }
+]

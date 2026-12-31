@@ -1,0 +1,7 @@
+[environments.factory-check]
+name = "Factory Validation & Tests"
+command = "npm run validate && npm test"
+
+[environments.playwright-ui]
+name = "Playwright Verification Runner"
+command = "npx playwright test --config=verification/playwright.config.mjs"

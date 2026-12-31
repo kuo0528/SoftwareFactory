@@ -1,0 +1,23 @@
+{
+  "name": "software-factory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Verification-first Multica + Antigravity CLI Software Factory template and guardrails.",
+  "scripts": {
+    "validate": "node scripts/validate-factory.mjs",
+    "lint": "node scripts/anti-slop-lint.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "verify:doctor": "node verification/control-app.mjs doctor --json",
+    "verify:video": "npx playwright test --config=verification/playwright.config.mjs",
+    "verify:cleanup": "node verification/control-app.mjs cleanup",
+    "policy:check": "node scripts/check-pr-policy.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "eslint": "^9.25.0"
+  }
+}

@@ -1,0 +1,79 @@
+name: Factory Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate-and-test:
+    name: Validate, Lint & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Software Factory manifests
+        run: npm run validate
+
+      - name: Run anti-slop static lint
+        run: npm run lint
+
+      - name: Run policy unit tests
+        run: npm test
+
+      - name: Run verification doctor check
+        run: npm run verify:doctor
+
+  pr-policy-gate:
+    name: PR Guardrails & Video Proof Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    needs: [validate-and-test]
+    steps:
+      - name: Checkout trusted policy from base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collect PR metadata and evaluate policy
+        id: policy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr view "$PR_NUMBER" -R "$REPO" \
+            --json labels,files,additions,deletions,body,isDraft \
+            --jq '{
+              labels: [.labels[].name],
+              changedFiles: [.files[].path],
+              changedLines: (.additions + .deletions),
+              body: .body,
+              isDraft: .isDraft
+            }' > /tmp/pr-context.json
+          node scripts/check-pr-policy.mjs --input /tmp/pr-context.json --enforce
+
+      - name: Tag protected PRs with needs-human-approval
+        if: always() && steps.policy.outputs.touches_protected == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr edit "$PR_NUMBER" -R "$REPO" --add-label "needs-human-approval" || true

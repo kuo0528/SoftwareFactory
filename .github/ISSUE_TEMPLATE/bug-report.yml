@@ -1,0 +1,35 @@
+name: Bug Report (1 Bug = 1 PR)
+description: Report a single reproducible bug for Intake -> Builder -> Verifier
+labels: ["bugfix"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem Statement
+      description: Describe exactly one bug. Split unrelated issues into separate tickets.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Observable Behavior
+      description: What must the Verifier's Playwright video prove to mark this fixed?
+    validations:
+      required: true
+  - type: checkboxes
+    id: sensitivity
+    attributes:
+      label: Sensitive Area Check
+      options:
+        - label: Touches Auth / Login / Permissions (requires human approval)
+        - label: Touches Billing / Payments / Subscriptions (requires human approval)

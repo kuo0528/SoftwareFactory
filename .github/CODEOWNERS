@@ -1,0 +1,31 @@
+# Protected paths always require explicit approval from @kuo0528
+
+/.github/ @kuo0528
+/AGENTS.md @kuo0528
+/GEMINI.md @kuo0528
+/eslint.config.* @kuo0528
+/.agents/rules/ @kuo0528
+/multica/software-factory/ @kuo0528
+/scripts/check-pr-policy* @kuo0528
+/scripts/anti-slop-lint* @kuo0528
+/scripts/validate-factory* @kuo0528
+
+**/auth/** @kuo0528
+**/login/** @kuo0528
+**/oauth/** @kuo0528
+**/session/** @kuo0528
+**/rbac/** @kuo0528
+**/permissions/** @kuo0528
+**/*auth* @kuo0528
+
+**/billing/** @kuo0528
+**/payment/** @kuo0528
+**/payments/** @kuo0528
+**/checkout/** @kuo0528
+**/stripe/** @kuo0528
+**/invoice/** @kuo0528
+**/subscription/** @kuo0528
+**/*billing* @kuo0528
+**/*payment* @kuo0528
+
+**/migrations/** @kuo0528

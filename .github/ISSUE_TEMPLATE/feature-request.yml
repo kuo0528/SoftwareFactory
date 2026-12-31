@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new feature (always requires human approval in Needs You)
+labels: ["feat", "needs-human-approval"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal (User Outcome)
+      description: State the desired user outcome; Matcha will restate it and break it into scoped cards.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Observable Acceptance Criteria
+      description: List the user paths to add to .agents/skills/verify-app/references/features/.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sensitivity
+    attributes:
+      label: High-Risk Boundaries
+      options:
+        - label: Touches Auth / Permissions
+        - label: Touches Billing / Payments
+        - label: Includes DB schema migration or public API change

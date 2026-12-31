@@ -1,0 +1,27 @@
+[
+  {
+    "name": "bugfix",
+    "color": "d73a4a",
+    "description": "Single-purpose bug fix (1 bug = 1 PR; eligible for auto-merge if non-Auth/Billing and video verified)"
+  },
+  {
+    "name": "cleanup",
+    "color": "0e8a16",
+    "description": "Code gardening, bad-pattern scrubbing, or docs/verification maintenance (eligible for auto-merge if non-policy)"
+  },
+  {
+    "name": "feat",
+    "color": "1d76db",
+    "description": "New feature or behavior change (always stops at Needs You for human review)"
+  },
+  {
+    "name": "verified-video",
+    "color": "5319e7",
+    "description": "Applied by Verifier after Playwright video proof and Bombadil checks pass on a fresh build"
+  },
+  {
+    "name": "needs-human-approval",
+    "color": "fbca04",
+    "description": "Hard stop: touches Auth, Billing, Secrets, Migrations, CI/Lint governance, or requires owner sign-off"
+  }
+]
