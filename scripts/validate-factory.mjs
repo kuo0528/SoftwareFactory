@@ -135,7 +135,14 @@ function validateJsonFiles(rootDir, errors) {
   for (const relPath of jsonPaths) {
     const fullPath = path.join(rootDir, relPath);
     try {
-      JSON.parse(fs.readFileSync(fullPath, "utf8"));
+      const parsed = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+      if (relPath === ".github/labels.json" && Array.isArray(parsed)) {
+        for (const label of parsed) {
+          if (typeof label.description === "string" && label.description.length > 100) {
+            errors.push(`${relPath}: label '${label.name}' description exceeds GitHub's 100-char limit (${label.description.length}).`);
+          }
+        }
+      }
     } catch (error) {
       errors.push(`${relPath}: invalid JSON (${error.message}).`);
     }
