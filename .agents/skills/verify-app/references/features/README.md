@@ -17,6 +17,7 @@ Walk this list top to bottom for full verification sweeps:
 
 1. [smoke-health](smoke-health.md): Application boot, health check, zero console errors, baseline navigation.
 2. [focusboard-tasks](focusboard-tasks.md): Daily focus task list CRUD, blank-title validation, status filters, and localStorage reload persistence.
+3. [focusboard-timer](focusboard-timer.md): Pomodoro focus/break timer, Start/Pause/Reset, custom durations & quick verification preset, task binding, pomodoro count persistence, and reload recovery.
 
 ## Adding New Features
 
