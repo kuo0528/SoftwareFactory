@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusBoard — Daily Focus Tasks</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="board" aria-labelledby="board-title">
+        <header class="board-header">
+          <div>
+            <p class="eyebrow">Local-First Focus Workspace</p>
+            <h1 id="board-title">FocusBoard</h1>
+          </div>
+          <p class="counter-pill" data-testid="task-count" aria-live="polite">
+            0 tasks remaining
+          </p>
+        </header>
+
+        <form class="task-form" data-testid="task-form" novalidate>
+          <label class="sr-only" for="task-input">New focus task</label>
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            name="title"
+            placeholder="What needs your focus today?"
+            autocomplete="off"
+            data-testid="task-input"
+          />
+          <button class="btn-primary" type="submit" data-testid="task-submit">
+            Add Task
+          </button>
+        </form>
+
+        <p
+          class="task-error"
+          role="alert"
+          data-testid="task-error"
+          hidden
+        ></p>
+
+        <div class="toolbar" role="group" aria-label="Filter tasks">
+          <button
+            class="filter-btn"
+            type="button"
+            data-filter="all"
+            data-testid="filter-all"
+            aria-pressed="true"
+          >
+            All
+          </button>
+          <button
+            class="filter-btn"
+            type="button"
+            data-filter="active"
+            data-testid="filter-active"
+            aria-pressed="false"
+          >
+            Active
+          </button>
+          <button
+            class="filter-btn"
+            type="button"
+            data-filter="completed"
+            data-testid="filter-completed"
+            aria-pressed="false"
+          >
+            Completed
+          </button>
+        </div>
+
+        <ul class="task-list" data-testid="task-list"></ul>
+
+        <p class="task-empty" data-testid="task-empty">
+          No focus tasks yet. Add your first task above.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

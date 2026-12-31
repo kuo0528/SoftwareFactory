@@ -5,3 +5,7 @@ command = "npm run validate && npm test"
 [environments.playwright-ui]
 name = "Playwright Verification Runner"
 command = "npx playwright test --config=verification/playwright.config.mjs"
+
+[environments.focusboard]
+name = "FocusBoard Local App Server"
+command = "npm start"

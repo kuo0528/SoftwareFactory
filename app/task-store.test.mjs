@@ -1,0 +1,115 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  FILTERS,
+  STORAGE_KEY,
+  addTask,
+  countRemaining,
+  deleteTask,
+  filterTasks,
+  loadTasks,
+  saveTasks,
+  toggleTask
+} from "./public/task-store.mjs";
+
+function createMemoryStorage(initial = {}) {
+  const store = new Map(Object.entries(initial));
+  return {
+    getItem(key) {
+      return store.has(key) ? store.get(key) : null;
+    },
+    setItem(key, value) {
+      store.set(key, String(value));
+    }
+  };
+}
+
+test("addTask trims title and creates an active task record", () => {
+  const result = addTask([], "  Ship FocusBoard MVP-1  ", {
+    id: "task-1",
+    createdAt: "2026-12-31T01:00:00.000Z"
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.error, "");
+  assert.equal(result.tasks.length, 1);
+  assert.deepEqual(result.task, {
+    id: "task-1",
+    title: "Ship FocusBoard MVP-1",
+    completed: false,
+    createdAt: "2026-12-31T01:00:00.000Z"
+  });
+});
+
+test("addTask rejects blank and whitespace-only titles without mutating tasks", () => {
+  const existing = [
+    { id: "task-1", title: "Existing task", completed: false, createdAt: "2026-12-31T01:00:00.000Z" }
+  ];
+
+  for (const invalidTitle of ["", "   ", "\t\n", null, undefined]) {
+    const result = addTask(existing, invalidTitle);
+    assert.equal(result.ok, false);
+    assert.ok(result.error.length > 0);
+    assert.equal(result.task, null);
+    assert.deepEqual(result.tasks, existing);
+  }
+});
+
+test("toggleTask and deleteTask update tasks immutably", () => {
+  const initial = [
+    { id: "t1", title: "First", completed: false, createdAt: "2026-12-31T01:00:00.000Z" },
+    { id: "t2", title: "Second", completed: false, createdAt: "2026-12-31T01:01:00.000Z" }
+  ];
+
+  const toggled = toggleTask(initial, "t1");
+  assert.equal(initial[0].completed, false);
+  assert.equal(toggled[0].completed, true);
+  assert.equal(toggled[1].completed, false);
+  assert.equal(countRemaining(toggled), 1);
+
+  const afterDelete = deleteTask(toggled, "t1");
+  assert.equal(afterDelete.length, 1);
+  assert.equal(afterDelete[0].id, "t2");
+  assert.equal(countRemaining(afterDelete), 1);
+});
+
+test("filterTasks returns matching subsets for all, active, and completed", () => {
+  const tasks = [
+    { id: "t1", title: "Active item", completed: false, createdAt: "2026-12-31T01:00:00.000Z" },
+    { id: "t2", title: "Done item", completed: true, createdAt: "2026-12-31T01:01:00.000Z" }
+  ];
+
+  assert.deepEqual(filterTasks(tasks, FILTERS.ALL).map((t) => t.id), ["t1", "t2"]);
+  assert.deepEqual(filterTasks(tasks, FILTERS.ACTIVE).map((t) => t.id), ["t1"]);
+  assert.deepEqual(filterTasks(tasks, FILTERS.COMPLETED).map((t) => t.id), ["t2"]);
+});
+
+test("saveTasks and loadTasks persist under focusboard.tasks.v1 and survive corrupt storage", () => {
+  const storage = createMemoryStorage();
+  const tasks = [
+    { id: "t1", title: "Persist me", completed: true, createdAt: "2026-12-31T01:00:00.000Z" }
+  ];
+
+  assert.equal(saveTasks(storage, tasks), true);
+  assert.equal(storage.getItem(STORAGE_KEY), JSON.stringify(tasks));
+  assert.deepEqual(loadTasks(storage), tasks);
+
+  const corruptStorage = createMemoryStorage({ [STORAGE_KEY]: "{not-valid-json" });
+  assert.deepEqual(loadTasks(corruptStorage), []);
+
+  const nonArrayStorage = createMemoryStorage({ [STORAGE_KEY]: JSON.stringify({ tasks: [] }) });
+  assert.deepEqual(loadTasks(nonArrayStorage), []);
+
+  const mixedStorage = createMemoryStorage({
+    [STORAGE_KEY]: JSON.stringify([
+      { id: "valid", title: "  Keep  ", completed: false, createdAt: "2026-12-31T01:00:00.000Z" },
+      { id: "", title: "Bad id", completed: false },
+      { id: "bad-title", title: "   ", completed: false },
+      { id: "bad-bool", title: "Bad completed", completed: "yes" },
+      null
+    ])
+  });
+  assert.deepEqual(loadTasks(mixedStorage), [
+    { id: "valid", title: "Keep", completed: false, createdAt: "2026-12-31T01:00:00.000Z" }
+  ]);
+});
