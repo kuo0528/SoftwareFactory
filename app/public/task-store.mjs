@@ -13,6 +13,13 @@ function createTaskId() {
   return `task-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+function normalizePomodoroCount(value) {
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0) {
+    return value;
+  }
+  return 0;
+}
+
 function normalizeTask(item) {
   if (!item || typeof item !== "object") {
     return null;
@@ -30,7 +37,8 @@ function normalizeTask(item) {
     id: item.id,
     title: item.title.trim(),
     completed: item.completed,
-    createdAt: typeof item.createdAt === "string" ? item.createdAt : ""
+    createdAt: typeof item.createdAt === "string" ? item.createdAt : "",
+    pomodoroCount: normalizePomodoroCount(item.pomodoroCount)
   };
 }
 
@@ -95,7 +103,8 @@ export function addTask(tasks, rawTitle, options = {}) {
     id: options.id || createTaskId(),
     title: validation.title,
     completed: false,
-    createdAt: options.createdAt || new Date().toISOString()
+    createdAt: options.createdAt || new Date().toISOString(),
+    pomodoroCount: normalizePomodoroCount(options.pomodoroCount)
   };
   return {
     ok: true,
@@ -115,6 +124,21 @@ export function toggleTask(tasks, id) {
       completed: !task.completed
     };
   });
+}
+
+export function incrementTaskPomodoro(tasks, id) {
+  let matched = false;
+  const updated = tasks.map((task) => {
+    if (task.id !== id) {
+      return task;
+    }
+    matched = true;
+    return {
+      ...task,
+      pomodoroCount: normalizePomodoroCount(task.pomodoroCount) + 1
+    };
+  });
+  return matched ? updated : tasks;
 }
 
 export function deleteTask(tasks, id) {

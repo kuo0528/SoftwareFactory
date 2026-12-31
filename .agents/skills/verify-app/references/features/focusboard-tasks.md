@@ -5,7 +5,7 @@
 - Primary happy path: Add daily focus tasks, toggle completion state, switch filters (`All` / `Active` / `Completed`), and delete tasks.
 - Empty / initial state: Displays the empty state callout (`data-testid="task-empty"`) and `0 tasks remaining` counter (`data-testid="task-count"`).
 - Cancel / error handling: Submitting a blank or whitespace-only title displays an accessible validation alert (`role="alert"`, `data-testid="task-error"`) and adds zero tasks.
-- Persistence across reload: Task list and completion states are saved in browser `localStorage` under `focusboard.tasks.v1` and restored cleanly after `page.reload()`.
+- Persistence across reload: Task list, completion states, and backward-compatible `pomodoroCount` (defaults to `0` for legacy MVP-1 records) are saved in browser `localStorage` under `focusboard.tasks.v1` and restored cleanly after `page.reload()`.
 - Healthcheck & zero-noise runtime: `GET /health` returns HTTP `200` with `{"status":"ok","app":"focusboard"}` and `GET /favicon.ico` returns `204` with zero `console.error` or `pageerror`.
 
 ## How to get to it (user POV)
@@ -27,7 +27,7 @@ npx playwright test --config=verification/playwright.config.mjs --grep "focusboa
 Selectors and assertions:
 
 - Form & validation: `getByTestId('task-form')`, `getByTestId('task-input')`, `getByTestId('task-submit')`, `getByTestId('task-error')` (`role="alert"`).
-- Task list & items: `getByTestId('task-list')`, `getByTestId('task-item')` (`data-completed`), `getByTestId('task-toggle')`, `getByTestId('task-delete')`, `getByTestId('task-empty')`, `getByTestId('task-count')`.
+- Task list & items: `getByTestId('task-list')`, `getByTestId('task-item')` (`data-completed`, `data-focused`), `getByTestId('task-toggle')`, `getByTestId('task-focus')` (`aria-pressed`), `getByTestId('task-pomodoros')` (`data-pomodoro-count`), `getByTestId('task-delete')`, `getByTestId('task-empty')`, `getByTestId('task-count')`.
 - Filters: `getByTestId('filter-all')`, `getByTestId('filter-active')`, `getByTestId('filter-completed')` (`aria-pressed="true"|"false"`).
 - Persistence: Verify `window.localStorage.getItem('focusboard.tasks.v1')` before and after `await page.reload()`.
 

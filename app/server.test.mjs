@@ -63,6 +63,9 @@ test("GET / serves FocusBoard HTML with required test hooks", async () => {
   assert.match(html, /FocusBoard/);
   assert.match(html, /data-testid="task-form"/);
   assert.match(html, /data-testid="task-list"/);
+  assert.match(html, /data-testid="timer-panel"/);
+  assert.match(html, /data-testid="timer-display"/);
+  assert.match(html, /data-testid="timer-start"/);
 });
 
 test("GET /health returns ok JSON with no-store cache header", async () => {
@@ -91,6 +94,10 @@ test("static assets return accurate MIME types", async () => {
   const storeJsResponse = await fetch(`${baseUrl}/task-store.mjs`);
   assert.equal(storeJsResponse.status, 200);
   assert.equal(storeJsResponse.headers.get("content-type"), "text/javascript; charset=utf-8");
+
+  const timerStoreJsResponse = await fetch(`${baseUrl}/timer-store.mjs`);
+  assert.equal(timerStoreJsResponse.status, 200);
+  assert.equal(timerStoreJsResponse.headers.get("content-type"), "text/javascript; charset=utf-8");
 });
 
 test("unknown routes and path traversal attempts return 404", async () => {

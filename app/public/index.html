@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>FocusBoard — Daily Focus Tasks</title>
+    <title>FocusBoard — Daily Focus Tasks & Pomodoro Timer</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -18,6 +18,161 @@
             0 tasks remaining
           </p>
         </header>
+
+        <section
+          class="timer-panel"
+          data-testid="timer-panel"
+          data-mode="focus"
+          data-status="idle"
+          aria-labelledby="timer-heading"
+        >
+          <div class="timer-top">
+            <div class="timer-mode-group" role="group" aria-label="Timer mode">
+              <button
+                class="mode-btn"
+                type="button"
+                data-timer-mode="focus"
+                data-testid="timer-mode-focus"
+                aria-pressed="true"
+              >
+                Focus
+              </button>
+              <button
+                class="mode-btn"
+                type="button"
+                data-timer-mode="break"
+                data-testid="timer-mode-break"
+                aria-pressed="false"
+              >
+                Break
+              </button>
+            </div>
+            <div class="timer-badges">
+              <span
+                id="timer-heading"
+                class="timer-badge"
+                data-testid="timer-mode"
+                data-mode="focus"
+              >
+                Focus
+              </span>
+              <span
+                class="timer-status-pill"
+                data-testid="timer-status"
+                data-status="idle"
+              >
+                Idle
+              </span>
+            </div>
+          </div>
+
+          <div class="timer-center">
+            <p
+              class="timer-display"
+              data-testid="timer-display"
+              data-remaining-seconds="1500"
+            >
+              25:00
+            </p>
+            <p
+              class="timer-active-task"
+              data-testid="timer-active-task"
+              data-active-task-id=""
+            >
+              No task selected (Free focus)
+            </p>
+          </div>
+
+          <div class="timer-actions">
+            <button class="btn-primary" type="button" data-testid="timer-start">
+              Start
+            </button>
+            <button
+              class="btn-secondary"
+              type="button"
+              data-testid="timer-pause"
+              disabled
+            >
+              Pause
+            </button>
+            <button class="btn-secondary" type="button" data-testid="timer-reset">
+              Reset
+            </button>
+          </div>
+
+          <div class="timer-config">
+            <div class="timer-presets" role="group" aria-label="Timer presets">
+              <button
+                class="preset-btn"
+                type="button"
+                data-testid="timer-preset-standard"
+                aria-pressed="true"
+              >
+                Standard (25m / 5m)
+              </button>
+              <button
+                class="preset-btn"
+                type="button"
+                data-testid="timer-preset-test"
+                aria-pressed="false"
+              >
+                Quick Test (3s / 2s)
+              </button>
+            </div>
+
+            <form
+              class="timer-settings"
+              data-testid="timer-settings-form"
+              novalidate
+            >
+              <label class="duration-field" for="timer-focus-minutes">
+                <span>Focus (min)</span>
+                <input
+                  id="timer-focus-minutes"
+                  class="duration-input"
+                  type="text"
+                  inputmode="numeric"
+                  name="focusMinutes"
+                  value="25"
+                  autocomplete="off"
+                  data-testid="timer-focus-minutes"
+                />
+              </label>
+              <label class="duration-field" for="timer-break-minutes">
+                <span>Break (min)</span>
+                <input
+                  id="timer-break-minutes"
+                  class="duration-input"
+                  type="text"
+                  inputmode="numeric"
+                  name="breakMinutes"
+                  value="5"
+                  autocomplete="off"
+                  data-testid="timer-break-minutes"
+                />
+              </label>
+              <button
+                class="btn-secondary btn-compact"
+                type="submit"
+                data-testid="timer-apply-settings"
+              >
+                Apply
+              </button>
+            </form>
+          </div>
+
+          <p
+            class="timer-announcement"
+            data-testid="timer-announcement"
+            aria-live="polite"
+          ></p>
+          <p
+            class="task-error timer-error"
+            role="alert"
+            data-testid="timer-error"
+            hidden
+          ></p>
+        </section>
 
         <form class="task-form" data-testid="task-form" novalidate>
           <label class="sr-only" for="task-input">New focus task</label>
