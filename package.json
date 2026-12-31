@@ -5,9 +5,10 @@
   "type": "module",
   "description": "Verification-first Multica + Antigravity CLI Software Factory template and guardrails.",
   "scripts": {
+    "start": "node app/server.mjs",
     "validate": "node scripts/validate-factory.mjs",
     "lint": "node scripts/anti-slop-lint.mjs",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs app/*.test.mjs",
     "verify:doctor": "node verification/control-app.mjs doctor --json",
     "verify:video": "npx playwright test --config=verification/playwright.config.mjs",
     "verify:cleanup": "node verification/control-app.mjs cleanup",

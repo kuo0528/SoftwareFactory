@@ -108,7 +108,11 @@ function runVerify(flags) {
     printOutput({ dryRun: true, command: `npx ${cmdArgs.join(" ")}` }, flags.json);
     return;
   }
-  const result = spawnSync("npx", cmdArgs, { stdio: "inherit" });
+  const npxCommand = process.platform === "win32" ? "npx.cmd" : "npx";
+  const result = spawnSync(npxCommand, cmdArgs, {
+    stdio: "inherit",
+    shell: process.platform === "win32"
+  });
   process.exit(result.status ?? 1);
 }
 
